@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="culturalApp">
+<head>
+    <meta charset="UTF-8">
+    <title>Cultural Fest Registration</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <style>
+        body { font-family: Arial; background:#f4f4f4; }
+        .container { width:50%; margin:auto; background:#fff; padding:20px; border-radius:10px; }
+        h2 { text-align:center; }
+        input, select, textarea { width:100%; padding:8px; margin:8px 0; }
+        button { background:#673ab7; color:#fff; padding:10px; border:none; width:100%; }
+    </style>
+</head>
+<body ng-controller="formController">
+
+<div class="container">
+    <h2>Department Cultural Fest Registration</h2>
+
+    <form ng-submit="submitForm()">
+        <label>Name:</label>
+        <input type="text" ng-model="form.name" required>
+
+        <label>Roll Number:</label>
+        <input type="text" ng-model="form.roll" required>
+
+        <label>Department:</label>
+        <input type="text" ng-model="form.department" required>
+
+        <label>Email:</label>
+        <input type="email" ng-model="form.email" required>
+
+        <label>Select Event:</label>
+        <select ng-model="form.event" required>
+            <option value="">--Select--</option>
+            <option>Dance</option>
+            <option>Singing</option>
+            <option>Drama</option>
+            <option>Photography</option>
+        </select>
+
+        <label>Team or Solo:</label>
+        <select ng-model="form.type">
+            <option>Solo</option>
+            <option>Team</option>
+        </select>
+
+        <label>Comments:</label>
+        <textarea ng-model="form.comments"></textarea>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <div ng-if="submitted">
+        <h3>Registration Successful!</h3>
+        <p>Thank you, {{form.name}}</p>
+    </div>
+</div>
+
+<script>
+    var app = angular.module('culturalApp', []);
+
+    app.controller('formController', function($scope) {
+        $scope.form = {};
+        $scope.submitted = false;
+
+        $scope.submitForm = function() {
+            console.log($scope.form);
+            $scope.submitted = true;
+        };
+    });
+</script>
+
+</body>
+</html>
